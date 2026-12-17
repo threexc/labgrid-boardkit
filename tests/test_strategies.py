@@ -291,7 +291,10 @@ def test_ymodem_without_image_only_stages(tmp_path):
         mf.return_value.get_remote_path.side_effect = ["/r/FSBL.bin", "/r/u-boot.itb"]
         s.transition("uboot")
 
-    assert s.fastboot.call_args_list == [call("stage", "/r/FSBL.bin"), call("stage", "/r/u-boot.itb")]
+    assert s.fastboot.call_args_list == [
+        call("stage", "/r/FSBL.bin"),
+        call("stage", "/r/u-boot.itb"),
+    ]
     send.assert_not_called()
     s.console.expect.assert_not_called()
     assert s.status == TftpStatus.uboot
