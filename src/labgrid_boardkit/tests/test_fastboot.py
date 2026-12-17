@@ -21,3 +21,7 @@ def test_buildinfo(fastboot):
     except ExecutionError:
         fastboot.run("ls /etc/")
         raise
+
+
+def test_cpuinfo(fastboot):
+    helpers.check_cpuinfo(fastboot)

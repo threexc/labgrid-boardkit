@@ -29,6 +29,19 @@ def kernel_version_in(version: str, uname: str) -> bool:
     return version in uname or re.sub(r"^(\d+\.\d+)(?=-|$)", r"\1.0", version) in uname
 
 
+def check_cpuinfo(shell):
+    """Every CPU the kernel knows about is listed in /proc/cpuinfo, which only
+    has the online ones: a CPU that failed to come up is missing."""
+    cpuinfo = shell.run_check("cat /proc/cpuinfo", timeout=60.0)
+    listed = {
+        f"cpu{value.strip()}"
+        for key, _, value in (line.partition(":") for line in cpuinfo)
+        if key.strip() == "processor"
+    }
+    expected = set(shell.run_check("(cd /sys/devices/system/cpu && printf '%s\\n' cpu[0-9]*)"))
+    assert listed == expected, "\n".join(cpuinfo)
+
+
 def uboot_stage(strategy):
     if strategy.staged:
         return

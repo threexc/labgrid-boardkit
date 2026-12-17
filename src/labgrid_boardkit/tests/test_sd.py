@@ -26,3 +26,7 @@ def test_buildinfo(sd):
     except ExecutionError:
         sd.run("ls /etc/")
         raise
+
+
+def test_cpuinfo(sd):
+    helpers.check_cpuinfo(sd)

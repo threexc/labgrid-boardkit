@@ -33,3 +33,7 @@ def test_uname_a(tftp):
     except ExecutionError:
         tftp.run("ls /bin/uname")
         raise
+
+
+def test_cpuinfo(tftp):
+    helpers.check_cpuinfo(tftp)
